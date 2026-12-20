@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تَمْكِين | TAMKEEN ACADEMY — عبير مبارك الحربي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #eef6f3;
+      --bg-bottom: #f3f1fa;
+      --surface: #ffffff;
+      --surface-soft: #f7faf9;
+      --ink: #122620;
+      --ink-muted: #526660;
+      --brand: #115e4b;
+      --brand-dark: #0b4436;
+      --brand-soft: #e3f2ed;
+      --accent-purple: #6b5ce7;
+      --accent-purple-soft: #f0edff;
+      --border: #e1ece8;
+      --shadow: 0 14px 36px rgba(17, 94, 75, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(165deg, var(--bg-top) 0%, #f5f7fb 52%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(244, 249, 247, 0.86);
+      border-bottom: 1px solid rgba(17, 94, 75, 0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand) 0%, #248a70 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(17, 94, 75, 0.18);
+      flex-shrink: 0;
+    }
+
+    .brand-title-ar {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-title-en {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    /* Hero Card */
+    .hero-section {
+      padding: 28px 0 22px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(247, 245, 253, 0.92) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .hero-logo-ar {
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--brand-dark);
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+    }
+
+    .hero-logo-en {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      color: var(--ink-muted);
+      margin-top: -8px;
+    }
+
+    .hero-headline {
+      font-size: clamp(1.35rem, 3.2vw, 2rem);
+      font-weight: 700;
+      color: var(--ink);
+      max-width: 680px;
+      line-height: 1.4;
+    }
+
+    .hero-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 12px;
+      border-right: 3px solid var(--brand);
+      font-weight: 600;
+      color: var(--brand-dark);
+      font-size: 0.98rem;
+    }
+
+    .hero-desc {
+      max-width: 620px;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 6px;
+      width: 100%;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 22px rgba(17, 94, 75, 0.22);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--brand);
+      background: var(--surface-soft);
+    }
+
+    .hero-illustration {
+      margin-top: 8px;
+      width: min(260px, 72%);
+    }
+
+    /* Sections */
+    .section-block {
+      padding: 28px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Stations Grid */
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .station-card {
+      text-align: right;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(18, 38, 32, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .station-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--brand);
+      box-shadow: 0 14px 30px rgba(17, 94, 75, 0.12);
+    }
+
+    .station-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .station-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .station-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-purple-soft);
+      color: var(--accent-purple);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .station-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .station-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .station-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--brand);
+    }
+
+    /* Visual Library */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .lib-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lib-badge {
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+    }
+
+    .lib-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .lib-text {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Tools & Resources */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .tool-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tool-title {
+      font-weight: 700;
+      color: var(--brand-dark);
+      font-size: 1rem;
+    }
+
+    .tool-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 28px;
+      padding: 26px 0 36px;
+      text-align: center;
+      border-top: 1px solid rgba(17, 94, 75, 0.1);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-meta {
+      margin-top: 4px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .footer-link-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--brand-dark);
+      font-weight: 600;
+    }
+
+    /* Station Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(12, 26, 22, 0.56);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: min(740px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(10, 24, 20, 0.28);
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+    }
+
+    .modal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .info-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .modal-section {
+      margin-top: 16px;
+    }
+
+    .modal-section h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      margin-bottom: 8px;
+    }
+
+    .modal-list {
+      padding-right: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .prompt-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      white-space: pre-line;
+      margin-top: 6px;
+    }
+
+    .modal-footer-bar {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--brand-dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .hero-card {
+        padding: 24px 16px;
+      }
+      .modal-dialog {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="تَمْكِين">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+            <path d="M8 20h8"></path>
+            <path d="M12 16v4"></path>
+            <path d="m9 10 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-ar">تَمْكِين</div>
+          <div class="brand-title-en">TAMKEEN ACADEMY</div>
+        </div>
+      </a>
+
+      <nav class="nav-pills" aria-label="التنقل الرئيسي">
+        <a href="#top" class="nav-link active">الرئيسية</a>
+        <a href="#stations" class="nav-link">المحطات</a>
+        <a href="#library" class="nav-link">المكتبة المرئية</a>
+        <a href="#resources" class="nav-link">أدوات ومصادر</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="eyebrow-pill">مجتمع تعلم مهني | برنامج الخبير الرقمي المتميز</div>
+
+          <div>
+            <div class="hero-logo-ar">تَمْكِين</div>
+            <div class="hero-logo-en">TAMKEEN</div>
+          </div>
+
+          <h1 class="hero-headline">من المعرفة الرقمية إلى الأثر التعليمي</h1>
+
+          <div class="hero-author">إعداد وتنفيذ: أستاذة عبير مبارك الحربي</div>
+
+          <p class="hero-desc">
+            مجتمع تعلم مهني للمعلمين والمعلمات، يجمع بين المعرفة الرقمية والتجربة العملية لتوظيف الذكاء الاصطناعي في التعليم.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#stations" class="btn-primary">استكشف المحطات ←</a>
+            <a href="#library" class="btn-secondary">المكتبة المرئية</a>
+          </div>
+
+          <div class="hero-illustration" aria-hidden="true">
+            <svg viewBox="0 0 240 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="120" cy="84" r="62" fill="#e3f2ed" />
+              <circle cx="120" cy="84" r="46" fill="#d3ebe3" />
+              <rect x="68" y="48" width="104" height="66" rx="10" fill="#ffffff" stroke="#115e4b" stroke-width="2.5" />
+              <rect x="76" y="56" width="88" height="48" rx="6" fill="#f3f8f6" />
+              <rect x="86" y="82" width="12" height="14" rx="2" fill="#9ed4c4" />
+              <rect x="104" y="74" width="12" height="22" rx="2" fill="#52b397" />
+              <rect x="122" y="65" width="12" height="31" rx="2" fill="#115e4b" />
+              <path d="M56 114H184L192 122H48L56 114Z" fill="#115e4b" />
+              <circle cx="120" cy="136" r="18" fill="#6b5ce7" opacity="0.16" />
+              <path d="M120 124L123.5 131.5L131.5 132.5L125.7 138L127.2 146L120 142L112.8 146L114.3 138L108.5 132.5L116.5 131.5L120 124Z" fill="#115e4b" />
+              <path d="M174 36L176 41L181 43L176 45L174 50L172 45L167 43L172 41L174 36Z" fill="#6b5ce7" />
+              <path d="M58 42L59.5 45.5L63 47L59.5 48.5L58 52L56.5 48.5L53 47L56.5 45.5L58 42Z" fill="#115e4b" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stations" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">محطات المجتمع المهني</h2>
+            <p class="section-sub">اضغط على أي محطة لفتح تفاصيلها الكاملة، الأهداف، الأنشطة، والأوامر الجاهزة</p>
+          </div>
+        </div>
+
+        <div class="stations-grid" id="stationsGrid"></div>
+      </div>
+    </section>
+
+    <section id="library" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">المكتبة المرئية</h2>
+            <p class="section-sub">نماذج تطبيقية وشروحات بصرية لدعم الممارسات الصفية</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="تصفية المكتبة المرئية">
+          <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+          <button type="button" class="filter-btn" data-filter="prompts">هندسة الأوامر</button>
+          <button type="button" class="filter-btn" data-filter="activities">الأنشطة والموارد</button>
+          <button type="button" class="filter-btn" data-filter="impact">قياس الأثر</button>
+        </div>
+
+        <div class="library-grid" id="libraryGrid"></div>
+      </div>
+    </section>
+
+    <section id="resources" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">أدوات ومصادر</h2>
+            <p class="section-sub">إرشادات عملية للمعلم والمعلمة لتطبيق الذكاء الاصطناعي بمسؤولية</p>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-card">
+            <div class="tool-title">مصفوفة صياغة الأوامر (Prompt Matrix)</div>
+            <p class="tool-desc">هيكلة الطلب التعليمي بتحديد الدور، السياق، الجمهور، والمخرج المطلوب بدقة.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-title">قوالب الأنشطة والتقويم التكويني</div>
+            <p class="tool-desc">نماذج جاهزة لتصميم أسئلة متدرجة، سيناريوهات محاكاة، ومهام صفية تفاعلية.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-title">ميثاق الاستخدام المسؤول والخصوصية</div>
+            <p class="tool-desc">ضوابط حماية بيانات الطلاب، التحقق من دقة المعلومات، والأمانة الأكاديمية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>مجتمع تعلم مهني · برنامج الخبير الرقمي المتميز</div>
+      <div class="footer-meta">إعداد وتنفيذ: عبير مبارك الحربي</div>
+      <div class="footer-link-pill">ziyad4223-spec.github.io</div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="stationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="station-tag" id="modalTag">الورشة الأولى</span>
+          <h3 id="modalTitle" style="margin-top: 8px; font-size: 1.35rem; font-weight: 700;"></h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="إغلاق النافذة">✕</button>
+      </div>
+
+      <div class="modal-chips" id="modalChips"></div>
+
+      <p id="modalSummary" style="color: var(--ink-muted); font-size: 0.95rem;"></p>
+
+      <div class="modal-section">
+        <h4>أهداف المحطة</h4>
+        <ul class="modal-list" id="modalObjectives"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h4>الأنشطة التطبيقية والخطوات</h4>
+        <ul class="modal-list" id="modalActivities"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h4>نموذج أمر جاهز للتطبيق</h4>
+        <div class="prompt-box" id="modalPrompt"></div>
+        <div style="margin-top: 10px;">
+          <button type="button" class="btn-secondary" id="copyPromptBtn">نسخ نموذج الأمر</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4>المخرجات المتوقعة</h4>
+        <ul class="modal-list" id="modalOutcomes"></ul>
+      </div>
+
+      <div class="modal-footer-bar">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-secondary" id="prevStationBtn">← المحطة السابقة</button>
+          <button type="button" class="btn-secondary" id="nextStationBtn">المحطة التالية →</button>
+        </div>
+        <a href="#library" class="btn-primary" id="goLibraryBtn">الانتقال للمكتبة المرئية</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    const stationsData = [
+      {
+        id: 0,
+        number: "01",
+        tag: "الورشة الأولى",
+        title: "التأسيس وهندسة الأوامر",
+        shortDesc: "التعرف على Copilot وصياغة أوامر واضحة وفعّالة تدعم الممارسات التعليمية.",
+        audience: "المعلمون والمعلمات والمشرفون التربويون",
+        duration: "60 دقيقة",
+        level: "تأسيسي تطبيقي",
+        objectives: [
+          "فهم آلية عمل المساعد الذكي Copilot في السياقات التعليمية اليومية.",
+          "بناء أوامر واضحة ومحددة العناصر (الدور، المهمة، السياق، الصيغة، والقيود).",
+          "تحسين جودة المخرجات عبر التحاور التكراري وتنقيح الصياغات."
+        ],
+        activities: [
+          "مقارنة بين أمر عام غامض وأمر تعليمي مُهندَس وملاحظة الفارق في جودة المخرج.",
+          "تطبيق صياغة أمر لبناء خطة نشاط صفي متمايز لمستويات مختلفة من الطلاب.",
+          "مراجعة المخرجات وضبط نبرة اللغة ومناسبتها للمرحلة الدراسية."
+        ],
+        prompt: "أنت خبير تربوي ومصمم تعليمي. صمّم نشاطاً صفياً تفاعلياً لمدة 15 دقيقة لطلاب المرحلة المتوسطة حول [موضوع الدرس] باستخدام Copilot، بحيث يتضمن هدفاً تعليمياً واضحاً، خطوات التنفيذ، وسؤالاً تحفيزياً يقيس الفهم دون إطالة.",
+        outcomes: [
+          "امتلاك قالب عملي لصياغة الأوامر التعليمية الفعّالة.",
+          "إعداد أمر جاهز قابل لإعادة الاستخدام داخل الحصة الدراسية."
+        ]
+      },
+      {
+        id: 1,
+        number: "02",
+        tag: "الورشة الثانية",
+        title: "إنتاج الموارد والأنشطة",
+        shortDesc: "إنشاء موارد تعليمية وأنشطة تفاعلية وتوظيف مسرّعات التعلم.",
+        audience: "المعلمون والمعلمات ومعدّو المحتوى التعليمي",
+        duration: "75 دقيقة",
+        level: "تطبيقي متقدم",
+        objectives: [
+          "توليد أنشطة تعليمية متنوعة وأوراق عمل وأسئلة تقويم تكويني بسرعة وكفاءة.",
+          "توظيف الذكاء الاصطناعي كمسرّع للتعلم لتنويع أساليب الشرح والمراجعة.",
+          "مواءمة الموارد المنتجة مع نواتج التعلم ومعايير الدقة التربوية."
+        ],
+        activities: [
+          "بناء بنك أسئلة متدرج (تذكر، فهم، تطبيق، تحليل) حول وحدة دراسية محددة.",
+          "تصميم سيناريو نشاط تعاوني أو محاكاة قصيرة تعزز مشاركة المتعلمين.",
+          "تخصيص المورد التعليمي ليتناسب مع الفروق الفردية داخل الصف."
+        ],
+        prompt: "أنشئ لي نشاطاً تطبيقياً وأسئلة تقويم تكويني من 4 مستويات معرفية حول [المفهوم الدراسي]، مع إرفاق نموذج إجابة مختصر وملاحظة للمعلم حول كيفية دعم الطلاب المتعثرين أثناء النشاط.",
+        outcomes: [
+          "إنتاج مورد تعليمي أو نشاط تفاعلي جاهز للتجريب الصفي.",
+          "توفير وقت التحضير والتركيز على التوجيه والمتابعة المباشرة."
+        ]
+      },
+      {
+        id: 2,
+        number: "03",
+        tag: "الورشة الثالثة",
+        title: "الوكلاء الأذكياء وقياس الأثر",
+        shortDesc: "استكشاف الوكلاء الأذكياء وطرق متابعة أثر توظيف الأدوات الرقمية.",
+        audience: "رواد التحول الرقمي والمعلمون الممارسون",
+        duration: "75 دقيقة",
+        level: "إثرائي وتطويري",
+        objectives: [
+          "التعرف على مفهوم الوكلاء الأذكياء وكيفية تسلسل المهام المؤتمتة لدعم سير العمل.",
+          "تحديد مؤشرات واضحة لقياس الأثر التعليمي والمهني لتوظيف الذكاء الاصطناعي.",
+          "تبني ممارسات أخلاقية وآمنة تحفظ خصوصية البيانات وتضمن الموثوقية."
+        ],
+        activities: [
+          "رسم سير عمل متكامل يوضح دور المعلم والوكيل الذكي في إعداد ومراجعة مهمة تعليمية.",
+          "تحديد مؤشرات الأثر (تفاعل الطلاب، جودة المخرجات، زمن الإعداد، الفهم).",
+          "تطبيق قائمة فحص للموثوقية والخصوصية قبل اعتماد أي مخرج رقمي."
+        ],
+        prompt: "ساعدني في بناء خطة بسيطة لقياس أثر توظيف أدوات الذكاء الاصطناعي في مادة [اسم المادة] خلال أسبوعين، تتضمن مؤشرات قابلة للقياس، أداة ملاحظة سريعة، ومعايير التحقق من دقة المحتوى وخصوصية الطلاب.",
+        outcomes: [
+          "تصور واضح لتوظيف الوكلاء الأذكياء في المهام المتكررة.",
+          "نموذج عملي لمتابعة الأثر التعليمي وتطوير الممارسة باستمرار."
+        ]
+      }
+    ];
+
+    const libraryData = [
+      {
+        category: "prompts",
+        badge: "هندسة الأوامر",
+        title: "هيكلة الأمر التعليمي الفعّال",
+        text: "كيف يحدد المعلم الدور والسياق والمخرج ليحصل على إجابة دقيقة من أول محاولة."
+      },
+      {
+        category: "activities",
+        badge: "الأنشطة والموارد",
+        title: "بناء الأنشطة التفاعلية السريعة",
+        text: "تحويل فكرة الدرس إلى مهمة تطبيقية مشوقة ترفع تفاعل الطلاب داخل الصف."
+      },
+      {
+        category: "activities",
+        badge: "الأنشطة والموارد",
+        title: "تنويع التقويم التكويني",
+        text: "صياغة أسئلة قصيرة وبطاقات خروج لقياس الفهم الفوري أثناء الحصة."
+      },
+      {
+        category: "impact",
+        badge: "قياس الأثر",
+        title: "متابعة الأثر في نواتج التعلم",
+        text: "ربط الأداة الرقمية بأثر ملموس على فهم الطالب وسلاسة الممارسة الصفية."
+      }
+    ];
+
+    const stationsGrid = document.getElementById("stationsGrid");
+    const libraryGrid = document.getElementById("libraryGrid");
+    const modal = document.getElementById("stationModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const prevStationBtn = document.getElementById("prevStationBtn");
+    const nextStationBtn = document.getElementById("nextStationBtn");
+    const goLibraryBtn = document.getElementById("goLibraryBtn");
+    const copyPromptBtn = document.getElementById("copyPromptBtn");
+    const toastBox = document.getElementById("toastBox");
+
+    let activeStationIndex = 0;
+
+    function showToast(message) {
+      toastBox.textContent = message;
+      toastBox.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastBox.classList.remove("show");
+      }, 2400);
+    }
+
+    function renderStations() {
+      stationsGrid.innerHTML = stationsData
+        .map(
+          (st, idx) => `
+          <button type="button" class="station-card" data-station-index="${idx}" aria-label="فتح تفاصيل ${st.title}">
+            <div class="station-top">
+              <span class="station-num">${st.number}</span>
+              <span class="station-tag">${st.tag}</span>
+            </div>
+            <div>
+              <h3 class="station-title">${st.title}</h3>
+              <p class="station-desc" style="margin-top: 6px;">${st.shortDesc}</p>
+            </div>
+            <div class="station-cta">عرض التفاصيل الكاملة ←</div>
+          </button>
+        `
+        )
+        .join("");
+
+      stationsGrid.querySelectorAll(".station-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const index = Number(card.getAttribute("data-station-index"));
+          openStationModal(index);
+        });
+      });
+    }
+
+    function openStationModal(index) {
+      activeStationIndex = (index + stationsData.length) % stationsData.length;
+      const station = stationsData[activeStationIndex];
+
+      document.getElementById("modalTag").textContent = station.tag;
+      document.getElementById("modalTitle").textContent = `${station.number} · ${station.title}`;
+      document.getElementById("modalSummary").textContent = station.shortDesc;
+
+      document.getElementById("modalChips").innerHTML = `
+        <span class="info-chip">المدة: ${station.duration}</span>
+        <span class="info-chip">المستوى: ${station.level}</span>
+        <span class="info-chip">الفئة: ${station.audience}</span>
+      `;
+
+      document.getElementById("modalObjectives").innerHTML = station.objectives
+        .map((item) => `<li>${item}</li>`)
+        .join("");
+
+      document.getElementById("modalActivities").innerHTML = station.activities
+        .map((item) => `<li>${item}</li>`)
+        .join("");
+
+      document.getElementById("modalPrompt").textContent = station.prompt;
+
+      document.getElementById("modalOutcomes").innerHTML = station.outcomes
+        .map((item) => `<li>${item}</li>`)
+        .join("");
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      closeModalBtn.focus();
+    }
+
+    function closeStationModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function renderLibrary(filter = "all") {
+      const items =
+        filter === "all"
+          ? libraryData
+          : libraryData.filter((item) => item.category === filter);
+
+      libraryGrid.innerHTML = items
+        .map(
+          (item) => `
+          <div class="lib-card">
+            <span class="lib-badge">${item.badge}</span>
+            <h3 class="lib-title">${item.title}</h3>
+            <p class="lib-text">${item.text}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderLibrary(btn.getAttribute("data-filter"));
+      });
+    });
+
+    closeModalBtn.addEventListener("click", closeStationModal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeStationModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeStationModal();
+      }
+    });
+
+    prevStationBtn.addEventListener("click", () => openStationModal(activeStationIndex - 1));
+    nextStationBtn.addEventListener("click", () => openStationModal(activeStationIndex + 1));
+
+    goLibraryBtn.addEventListener("click", () => {
+      closeStationModal();
+    });
+
+    copyPromptBtn.addEventListener("click", async () => {
+      const text = document.getElementById("modalPrompt").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("تم نسخ نموذج الأمر بنجاح");
+      } catch {
+        showToast("حدد النص وانسخه مباشرة");
+      }
+    });
+
+    const navLinks = document.querySelectorAll(".nav-link");
+    const sections = ["top", "stations", "library", "resources"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    window.addEventListener("scroll", () => {
+      const scrollPos = window.scrollY + 140;
+      let currentId = "top";
+      sections.forEach((sec) => {
+        if (sec.offsetTop <= scrollPos) {
+          currentId = sec.id;
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+      });
+    });
+
+    renderStations();
+    renderLibrary("all");
+  </script>
+</body>
+</html>
